@@ -140,13 +140,13 @@ function progress() {
   $('#tot').textContent = t.toLocaleString('en-US');
   $('#goal').textContent = DV.GOAL.toLocaleString('en-US');
 }
-// Your Rankings (28 Nov 2026, docs/PLAN-your-rankings.md): a countdown to 25 votes, then a link to the My Team tab.
+// Your Rankings (28 Nov 2026, docs/PLAN-your-rankings.md): a link to the My Team tab once there are 25 votes.
 function yours() {
   const m = DV.myVotes(), el = $('#yours');
-  if (!m) { el.hidden = true; return; }
+  // No countdown (Steve, 28 Nov: "unlock in X votes" reads as a gimmick). The link appears once the board exists.
+  if (m < DV.UNLOCK) { el.hidden = true; return; }
   el.hidden = false;
-  el.innerHTML = m >= DV.UNLOCK ? '<a href="../?tab=yours">See Your Rankings</a>'
-    : 'Your Rankings unlock in <b>' + (DV.UNLOCK - m) + '</b> more ' + (DV.UNLOCK - m === 1 ? 'vote' : 'votes');
+  el.innerHTML = '<a href="../?tab=yours">See Your Rankings</a>';
 }
 
 function chips(x) {

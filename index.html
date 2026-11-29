@@ -178,6 +178,7 @@ tr:hover td{background:var(--panel)}
 .yr-note{font-size:12px;color:var(--fog);line-height:1.5;margin:4px 0 0}
 .yr-keep{display:flex;align-items:center;justify-content:space-between;gap:12px;border-color:var(--teal-br)}
 .yr-keep .yr-go{flex-shrink:0}
+.yr-vq{margin:0 0 14px}
 .trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
 .trade-grid.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
 .trade-grid.four-col{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -3369,18 +3370,23 @@ function vqWatchAway(){
   setInterval(function(){ if(document.visibilityState==='visible') stamp(); },60000);
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') stamp(); else check(); });
 }
-function vqInit(){
-  var root=document.getElementById('vq-root');
-  if(!root||!window.DV||DV.store.get('dv_card_hidden')==='1'||root.getAttribute('data-ready')) return;
+/* mount: the element to fill. Default: the Market card (#vq-root), which can be hidden with its ×. The second copy
+   lives in Your Rankings (Steve, 28 Nov 2026: 4 of 6 new voters stopped at exactly 25, right after the pop-up sent
+   them to their board), so people can keep voting while they look at it. That copy has no ×, and onVote(pair, pick)
+   lets the board redraw itself. */
+function vqInit(mount,onVote){
+  var inYours=!!mount, root=mount||document.getElementById('vq-root');
+  if(!root||!window.DV||(!inYours&&DV.store.get('dv_card_hidden')==='1')||root.getAttribute('data-ready')) return;
   root.setAttribute('data-ready','1');
   var cur=null,type='',shownAt=0,voted=false;
   function ev(name){ try{ if(typeof dlCount==='function') dlCount(name); }catch(e){} }
   function q(sel){ return root.querySelector(sel); }
   function fmt(x){ return Number(x).toLocaleString('en-US'); }
   root.innerHTML='<div class="vq" id="vq">'
-    +'<button type="button" class="vq-x" aria-label="Hide this card">\u00d7</button>'
+    +(inYours?'':'<button type="button" class="vq-x" aria-label="Hide this card">\u00d7</button>')
     +'<div class="vq-t">Who Would You Rather Have?</div>'
-    +'<div class="vq-s">12-team superflex, full PPR. Your votes build DELTA\u2019s Crowd Rankings.</div>'
+    +'<div class="vq-s">'+(inYours?'Every vote moves your board and the crowd\u2019s. 12-team superflex, full PPR.'
+      :'12-team superflex, full PPR. Your votes build DELTA\u2019s Crowd Rankings.')+'</div>'
     +'<div class="vq-pair">'
     +  '<button type="button" class="vq-c" data-side="0"><span class="fill"></span><div class="nm"></div><div class="mt"></div><div class="pc"></div></button>'
     +  '<button type="button" class="vq-c" data-side="1"><span class="fill"></span><div class="nm"></div><div class="mt"></div><div class="pc"></div></button>'
@@ -3395,8 +3401,7 @@ function vqInit(){
     box.hidden=false;
     q('.vq-bar i').style.width=Math.min(100,100*t/DV.GOAL).toFixed(1)+'%';
     q('.vq-n').innerHTML='<b>'+fmt(t)+'</b> of <b>'+fmt(DV.GOAL)+'</b> votes'+(mine>0?' \u00b7 Your Votes <b>'+fmt(mine)+'</b>':'')
-      +(mine>=DV.UNLOCK?' \u00b7 <a href="?tab=yours" data-act="yours">See Your Rankings</a>'
-        :mine>0?' \u00b7 Your Rankings unlock in <b>'+fmt(DV.UNLOCK-mine)+'</b>':'');
+      +(!inYours&&mine>=DV.UNLOCK?' \u00b7 <a href="?tab=yours" data-act="yours">See Your Rankings</a>':'');
   }
   function links(){
     var l=q('.vq-links');
@@ -3430,8 +3435,11 @@ function vqInit(){
     q('.vq-res').textContent='Saving\u2026';
     try{ await DV.save(pair,type,pair[side].n,performance.now()-shownAt); }
     catch(e){ q('.vq-res').textContent='Couldn\u2019t save that vote. Check your connection and try the next one.'; links(); return; }
-    var nv=DV.noteVote(pair); ev('vote-card-vote'); links(); progress();
-    var mk=DV.milestone(nv,function(kind){ ev('vote-milestone-go-'+kind); YR_FOCUS_SHARE=kind==='share'; var yb=dlTabBtn('yours'); if(yb) showTab('yours',yb); window.scrollTo(0,0); },
+    var nv=DV.noteVote(pair); ev(inYours?'vote-yours-vote':'vote-card-vote'); links(); progress();
+    if(onVote){ try{ onVote(pair,pair[side].n); }catch(e){} }
+    var mk=DV.milestone(nv,function(kind){ ev('vote-milestone-go-'+kind); YR_FOCUS_SHARE=kind==='share';
+        if(inYours){ yrRedraw(); return; }
+        var yb=dlTabBtn('yours'); if(yb) showTab('yours',yb); window.scrollTo(0,0); },
       yrSignedOut()?function(){ ev('vote-milestone-signin'); openSettingsAtAccount(); }:null);
     if(mk) ev('vote-milestone-shown-'+mk);
     var n=null;
@@ -3468,7 +3476,14 @@ function vqInit(){
 /* Your Rankings (My Team tab, 28 Nov 2026, docs/PLAN-your-rankings.md). The crowd's current order, moved by this
    device's own picks (DV.myBoard). Only players you've voted on are shown; ranks are still among ALL players at the
    position. Display only: nothing here feeds the crowd board, DELTA Value or the engine. */
-var YR_POS='QB', YR_FOCUS_SHARE=false;
+var YR_POS='QB', YR_FOCUS_SHARE=false, YR_PICKS=null, YR_VQ=null;
+/* The vote card inside Your Rankings: built once, then moved into each redraw's slot so a vote in progress survives. */
+function yrVoteCard(){
+  if(!YR_VQ){ YR_VQ=document.createElement('div'); YR_VQ.className='yr-vq';
+    vqInit(YR_VQ,function(pair,pick){ if(YR_PICKS) YR_PICKS.push([pair[0].n,pair[1].n,pick]); yrRedraw(); }); }
+  return YR_VQ;
+}
+function yrRedraw(){ if(YR_PICKS) yrRender(YR_PICKS); }
 /* Signed out for certain (not still loading): only then offer sign-in. */
 function yrSignedOut(){ try{ return !!window.DSYNC && DSYNC.state().status==='signed-out'; }catch(e){ return false; } }
 /* The vote page's "Sign In To Keep Them" lands here as ?signin=1: open the account box once the page is up. */
@@ -3538,18 +3553,21 @@ async function openYourRankings(){
   if(!root.innerHTML) root.innerHTML='<div class="yr-t">Your Rankings</div><p class="yr-s">Loading your votes…</p>';
   var wait=function(p,ms){ return Promise.race([p,new Promise(function(r){ setTimeout(r,ms); })]); };
   var picks=await Promise.all([DV.crowdReady()?null:wait(DV.loadOrder(),4000), DV.myPicks()]).then(function(r){ return r[1]||[]; });
-  yrRender(picks);
+  YR_PICKS=picks.slice();
+  yrRender(YR_PICKS);
 }
+function yrPlaceVote(){ var slot=document.getElementById('yr-vote-slot'); if(slot) slot.appendChild(yrVoteCard()); }
 function yrRender(picks){
   var root=document.getElementById('yr-root'), n=picks.length, U=DV.UNLOCK;
   var fmt=function(x){ return Number(x).toLocaleString('en-US'); };
   if(n<U){
     root.innerHTML='<div class="yr-t">Your Rankings</div>'
       +'<p class="yr-s">Vote on <b>'+U+'</b> pairs and DELTA builds your own board from your picks, then shows where you disagree with the crowd.</p>'
-      +'<div class="yr-card"><div class="yr-h">'+(n?'<b>'+fmt(U-n)+'</b> more to go':'Start voting')+'</div>'
-      +'<div class="vq-bar" style="margin:4px 0 12px"><i style="width:'+(100*n/U).toFixed(0)+'%"></i></div>'
-      +'<a class="yr-go" href="vote/">Vote Now</a>'
-      +'<p class="yr-note">Your board is built from the votes on this device.</p></div>';
+      +'<div class="yr-card"><div class="yr-h">'+(n?'<b>'+fmt(U-n)+'</b> More To Go':'Start Voting')+'</div>'
+      +'<div class="vq-bar" style="margin:4px 0 0"><i style="width:'+(100*n/U).toFixed(0)+'%"></i></div></div>'
+      +'<div id="yr-vote-slot"></div>'
+      +'<p class="yr-note">Your board is built from the votes on this device.</p>';
+    yrPlaceVote();
     return;
   }
   var B=DV.myBoard(picks), V=B.filter(function(r){ return r.voted; });
@@ -3578,11 +3596,10 @@ function yrRender(picks){
     +(hi.length||lo.length?'<div class="yr-two">'+col('You’re Higher On',hi,'yr-up')+col('You’re Lower On',lo,'yr-dn')+'</div>'
       :'<p class="yr-note">Your board matches the crowd so far. The more you vote, the more your own takes show up.</p>')
     +'</div>'
-    +(function(){ var S=DV.SHARE_AT;
-      return '<div class="yr-card yr-share" id="yr-share"><div><div class="yr-h" style="margin:0 0 2px">Share Your Hot Takes</div>'
-        +'<p class="yr-note" style="margin:0">'+(n>=S?'Your biggest breaks from the crowd, in one picture.'
-          :'Unlocks at '+S+' votes. <b style="color:var(--paper);font-family:var(--mono)">'+(S-n)+'</b> to go.')+'</p></div>'
-        +(n>=S?'<button type="button" class="yr-go" data-yr="share">Share</button>':'<a class="yr-go" href="vote/">Vote</a>')+'</div>'; })()
+    +'<div id="yr-vote-slot"></div>'
+    +(n>=DV.SHARE_AT?'<div class="yr-card yr-share" id="yr-share"><div><div class="yr-h" style="margin:0 0 2px">Share Your Hot Takes</div>'
+        +'<p class="yr-note" style="margin:0">Your biggest breaks from the crowd, in one picture.</p></div>'
+        +'<button type="button" class="yr-go" data-yr="share">Share</button></div>':'')
     +'<div class="yr-card"><div class="yr-h">Your Board</div><div class="yr-pills" role="tablist">'
     +posList.filter(function(p){ return have[p]; }).map(function(p){
       return '<button type="button" class="yr-pill'+(p===YR_POS?' on':'')+'" data-yrpos="'+p+'" role="tab" aria-selected="'+(p===YR_POS)+'">'+(p==='PICK'?'Picks':p)+' <span style="font-weight:500">'+have[p]+'</span></button>';
@@ -3595,8 +3612,8 @@ function yrRender(picks){
     }).join('')+'</tbody></table>'
     +'<p class="yr-note">Ranks count every player at the position, including ones you haven’t voted on yet. Those stay hidden until you do.</p></div>'
     +'<p class="yr-note"><b>Early Crowd Rankings</b>'+(cv?' from '+fmt(cv)+' votes':'')+'. The crowd’s order will keep settling as more people vote. '
-    +'Your board starts from the crowd’s order and moves with your picks. It’s saved with the votes from this device and shown only to you. '
-    +'<a href="vote/" style="color:var(--teal-br);font-weight:700">Keep Voting</a></p>';
+    +'Your board starts from the crowd’s order and moves with your picks. It’s saved with the votes from this device and shown only to you.</p>';
+  yrPlaceVote();
   var si=root.querySelector('[data-yr="signin"]'); if(si) si.addEventListener('click',function(e){ openSettingsAtAccount(e); });
   var sh=root.querySelector('[data-yr="share"]');
   if(sh) sh.addEventListener('click',function(){ try{ dlCount('yours-share'); }catch(e){} dlImgShare(function(){ return yrDrawTakes(B,n); },'delta-hot-takes.png',sh); });
