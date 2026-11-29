@@ -64,11 +64,32 @@ function crowdFit(rows, s0, pri) {
   return { s, pos };
 }
 let CROWD_S = null, CROWD_N = 0;   // the crowd's strengths and how many votes they came from (null until loaded)
+// Every row of a database function, a page at a time. The database hands back at most 1,000 rows per request, and
+// pair_results passed that (2,789 pairs on 28 Nov), so until 29 Nov the page fitted the crowd's order on about a third
+// of the votes. order: a stable sort so pages don't overlap. Returns null if the first page fails.
+async function rpcAll(name, body, order) {
+  const out = [], PAGE = 1000;
+  for (let k = 0; k < 50; k++) {
+    const r = await fetch(API + '/rpc/' + name + '?order=' + order + '&limit=' + PAGE + '&offset=' + (k * PAGE),
+      { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) {
+      if (k > 0) break;
+      // If the database ever refuses the paging words, fall back to one plain request (capped, but never nothing).
+      const r1 = await fetch(API + '/rpc/' + name, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!r1.ok) return null;
+      const j1 = await r1.json(); return Array.isArray(j1) ? j1 : null;
+    }
+    const j = await r.json();
+    if (!Array.isArray(j) || !j.length) break;
+    out.push(...j);
+    if (j.length < PAGE) break;
+  }
+  return out;
+}
 async function loadOrder() {
   try {
-    const r = await fetch(API + '/rpc/pair_results', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_board: BOARD }) });
-    if (!r.ok) return;
-    const j = await r.json();
+    const j = await rpcAll('pair_results', { p_board: BOARD }, 'x.asc,y.asc');
+    if (!j) return;
     if (Array.isArray(j) && j.length) {
       const f = crowdFit(j); POS = f.pos; CROWD_S = f.s;
       CROWD_N = j.reduce((t, g) => t + (Number(g.x_wins) || 0) + (Number(g.y_wins) || 0), 0);
@@ -128,9 +149,8 @@ function mySessions() {
 async function myPicks() {
   const local = localPicks();
   try {
-    const r = await fetch(API + '/rpc/my_picks', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_board: BOARD, p_sessions: mySessions() }) });
-    if (!r.ok) return local;
-    const j = await r.json();
+    const j = await rpcAll('my_picks', { p_board: BOARD, p_sessions: mySessions() }, 'a.asc,b.asc,pick.asc');
+    if (!j) return local;
     const srv = (Array.isArray(j) ? j : []).filter((x) => x && x.pick).map((x) => [x.a, x.b, x.pick]);
     return srv.length >= local.length ? srv : local;
   } catch (e) { return local; }

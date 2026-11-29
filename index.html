@@ -3552,7 +3552,8 @@ async function openYourRankings(){
   if(!window.DV){ root.innerHTML='<div class="yr-t">Your Rankings</div><p class="yr-s">The vote didn’t load. Refresh the page and try again.</p>'; return; }
   if(!root.innerHTML) root.innerHTML='<div class="yr-t">Your Rankings</div><p class="yr-s">Loading your votes…</p>';
   var wait=function(p,ms){ return Promise.race([p,new Promise(function(r){ setTimeout(r,ms); })]); };
-  var picks=await Promise.all([DV.crowdReady()?null:wait(DV.loadOrder(),4000), DV.myPicks()]).then(function(r){ return r[1]||[]; });
+  // loadCounts also loads the crowd's order, and gives the live vote total for the line at the bottom.
+  var picks=await Promise.all([DV.crowdReady()&&DV.total()!=null?null:wait(DV.loadCounts(),4000), DV.myPicks()]).then(function(r){ return r[1]||[]; });
   YR_PICKS=picks.slice();
   yrRender(YR_PICKS);
 }
@@ -3584,7 +3585,7 @@ function yrRender(picks){
   V.forEach(function(r){ have[r.pos]=(have[r.pos]||0)+1; });
   if(!have[YR_POS]) YR_POS=posList.filter(function(p){ return have[p]; })[0]||'QB';
   var rows=V.filter(function(r){ return r.pos===YR_POS; }).sort(function(a,b){ return a.myPos-b.myPos; });
-  var cv=DV.crowdVotes();
+  var cv=DV.total()!=null?DV.total():DV.crowdVotes();   // the live total, the same number as the Market card
   root.innerHTML='<div class="yr-t">Your Rankings</div>'
     +'<p class="yr-s">Built from your <b>'+fmt(n)+'</b> votes. You’ve ranked <b>'+V.length+'</b> of <b>'+B.length+'</b> players and picks.'+(V.length<B.length?' Keep voting to fill in your board.':'')+'</p>'
     +(yrSignedOut()?'<div class="yr-card yr-keep"><div><div class="yr-h" style="margin:0 0 2px">Keep Your Board</div>'

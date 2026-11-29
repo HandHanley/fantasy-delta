@@ -134,3 +134,8 @@ page's original order, never test a player who beats everyone near him: Jordyn T
 - **Why the fit is unaffected:** which pairs are shown may depend on earlier picks; the Bradley-Terry fit uses only
   the picks made, so the order it finds is still the crowd's.
 - **Votes cast before A2** stay in, exactly as they are.
+- **Fix, 29 Nov 2026 (no rule change):** the database returns at most 1,000 rows per request. Once votes covered more
+  than 1,000 distinct pairs (2,789 by 28 Nov), the page read only the first 1,000 pairs, so A2's "current order" came
+  from roughly a third of the votes (1,462 of about 4,100 shown on Your Rankings on 29 Nov). From 29 Nov the page
+  reads every page of results. Pairing between about 26 Nov and 29 Nov was therefore based on a partial order. The
+  fit is unaffected for the same reason as above: it uses the picks made, read from the full export.
