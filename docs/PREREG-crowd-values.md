@@ -139,3 +139,24 @@ page's original order, never test a player who beats everyone near him: Jordyn T
   from roughly a third of the votes (1,462 of about 4,100 shown on Your Rankings on 29 Nov). From 29 Nov the page
   reads every page of results. Pairing between about 26 Nov and 29 Nov was therefore based on a partial order. The
   fit is unaffected for the same reason as above: it uses the picks made, read from the full export.
+
+**A3 (30 Nov 2026, written before any vote on the new items; Steve: "Yeah let's do it"): three 2028 picks join the
+list.** At 4,302 votes, the list had 2027 picks only. Dynasty trades use 2028 picks all the time, the market numbers
+DELTA shows already price them, and the crowd market will need a number for them when it replaces DELTA Value.
+
+- **The new items:** `2028 1st`, `2028 2nd`, `2028 3rd`. One per round, no early/mid/late, because nobody knows a
+  2028 pick's place in its round yet. File: `study/data/crowd-board-a3-2028-picks.json`. The frozen 159-item file is
+  not edited; the study adds these three to it.
+- **Their page slots:** where DELTA Value puts the MID pick of that round (2028 Mid 1st 4,446, Mid 2nd 2,862, Mid 3rd
+  2,117), read against the 2027 picks, whose slots and DELTA Values are both known: straight-line between the two
+  2027 tiers either side. 2028 1st → 66.5 (between 2027 Late 1st 4,828 at 58.5 and Early 2nd 3,732 at 82.5);
+  2028 2nd → 119.5 (between Late 2nd 3,087 at 112.5 and Early 3rd 2,568 at 128.5); 2028 3rd is below the last 2027
+  tier (Late 3rd 2,212 at 149.5), so → 150.5, the end of the list.
+- **Unchanged:** the board id (`2026-11-10`), every rule in §2–§5, the 30-vote threshold, prices (picks share the price
+  list), A1's fewer-votes weighting and A2's pairing. The new items start with no votes, so A1 shows them often until
+  they catch up. A simulation with the 30 Nov counts: a 2028 pick in 18 of the first 30 pairs, 11 of the next 30, then
+  about 1 pair in 4 to 6; roughly 15 votes each after 120 votes, so about 250 site-wide votes to reach 30 each.
+- **Why the fit is unaffected:** adding items adds rows to the same Bradley-Terry fit; every existing pick is used
+  exactly as before. An item with under 30 votes stays off the board, as for any other item.
+- **Not added:** 2029 picks. The market data DELTA uses has none to compare against, and they come in naturally at the
+  spring refresh, when the 2027 picks become players.

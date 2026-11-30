@@ -14,6 +14,7 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out')
 ITEMS = os.path.join(HERE, 'data', 'crowd-board-2026-11-10.json')       # the page's 159 items with their slot r
 PRICES = os.path.join(HERE, 'data', 'crowd-price-list-2026-11-10.json')  # value of the k-th spot in line
+A3_ITEMS = os.path.join(HERE, 'data', 'crowd-board-a3-2028-picks.json')  # A3 (30 Nov 2026): 2028 1st/2nd/3rd
 MIN_VOTES, OWNER_CAP, GIMME_MISS, GIMME_MIN, HALF = 30, 0.20, 1 / 3, 3, 0.5
 PRIOR = 1.0            # each item plays one pseudo-win and one pseudo-loss against an average item
 SPLITS, STEADY = 200, 0.85
@@ -109,7 +110,7 @@ def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument('--simulate', action='store_true'); g.add_argument('--run')
     a = ap.parse_args()
-    items = json.load(open(ITEMS)); prices = json.load(open(PRICES))['prices']; rng = np.random.default_rng(20261111)
+    items = json.load(open(ITEMS)) + json.load(open(A3_ITEMS)); prices = json.load(open(PRICES))['prices']; rng = np.random.default_rng(20261111)
     if a.simulate:
         res = []
         for n in (1000, 2500, 5000, 10000):
