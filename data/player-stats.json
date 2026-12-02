@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-11-30T20:23:40.381001+00:00",
+  "fetched": "2026-12-02T04:43:33.797310+00:00",
   "seasons": [
     2022,
     2023,
@@ -25580,11 +25580,6 @@
       "behind": "Anthony Richardson Sr.",
       "source": "depth-chart-absent"
     },
-    "Shedeur Sanders": {
-      "role": "backup",
-      "behind": "Deshaun Watson",
-      "source": "depth-chart"
-    },
     "Aaron Rodgers": {
       "role": "backup",
       "behind": "Mason Rudolph",
@@ -25822,7 +25817,7 @@
     "source": "depth-chart",
     "reason": "ok",
     "teams": 32,
-    "snapshot": "2026-11-30T07:01:16Z",
+    "snapshot": "2026-12-01T07:01:09Z",
     "in_season": true
   },
   "qb_start_splits": {
@@ -26617,7 +26612,7 @@
     "Tua Tagovailoa": "ATL",
     "Geno Smith": "NYJ",
     "J.J. McCarthy": "NYG",
-    "Daniel Jones": "IND",
+    "Daniel Jones": "ATL",
     "Tyler Shough": "NO",
     "Michael Penix Jr.": "ATL",
     "Shedeur Sanders": "CLE",
@@ -27024,12 +27019,16 @@
       "body_part": "Ankle"
     },
     "Tyler Shough": {
-      "status": "Questionable",
-      "body_part": "Shoulder"
+      "status": "Out",
+      "body_part": "Shoulder - AC Joint"
     },
     "Malik Willis": {
       "status": "IR",
       "body_part": "Groin"
+    },
+    "Kyren Williams": {
+      "status": "Questionable",
+      "body_part": "Toe"
     },
     "Saquon Barkley": {
       "status": "Questionable",
@@ -27042,6 +27041,10 @@
     "TreVeyon Henderson": {
       "status": "IR",
       "body_part": "Illness"
+    },
+    "Kenneth Gainwell": {
+      "status": "Questionable",
+      "body_part": "Shoulder"
     },
     "RJ Harvey": {
       "status": "IR",
@@ -27211,17 +27214,13 @@
       "status": "IR",
       "body_part": "Knee - Meniscus"
     },
-    "Tez Johnson": {
-      "status": "Questionable",
-      "body_part": "Illness"
-    },
     "Jaylin Noel": {
       "status": "IR",
       "body_part": "Toe"
     },
     "Malik Washington": {
-      "status": "Out",
-      "body_part": "Knee"
+      "status": "IR",
+      "body_part": "Knee - ACL"
     },
     "Kayshon Boutte": {
       "status": "Out",
@@ -27332,8 +27331,8 @@
       "body_part": "Coach's Decision"
     },
     "Deshaun Watson": {
-      "status": "Out",
-      "body_part": "Knee"
+      "status": "IR",
+      "body_part": "Knee - ACL"
     },
     "Jalen Milroe": {
       "status": "Out",
@@ -27502,6 +27501,9 @@
     "Jaxson Dart": {
       "status": "Inactive"
     },
+    "Tyler Shough": {
+      "status": "Inactive"
+    },
     "Malik Willis": {
       "status": "Inactive"
     },
@@ -27571,6 +27573,9 @@
     "Jaylin Noel": {
       "status": "Inactive"
     },
+    "Malik Washington": {
+      "status": "Inactive"
+    },
     "Michael Wilson": {
       "status": "Inactive"
     },
@@ -27599,6 +27604,9 @@
       "status": "Inactive"
     },
     "Demond Claiborne": {
+      "status": "Inactive"
+    },
+    "Deshaun Watson": {
       "status": "Inactive"
     },
     "Gardner Minshew": {
