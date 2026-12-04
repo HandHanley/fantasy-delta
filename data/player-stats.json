@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-03T09:13:29.466541+00:00",
+  "fetched": "2026-12-04T16:06:52.522840+00:00",
   "seasons": [
     2022,
     2023,
@@ -25608,7 +25608,7 @@
     "Ty Simpson": {
       "role": "backup",
       "behind": "Matthew Stafford",
-      "source": "depth-chart"
+      "source": "incumbency-2025"
     },
     "Drew Allar": {
       "role": "backup",
@@ -25618,7 +25618,7 @@
     "Garrett Nussmeier": {
       "role": "backup",
       "behind": "Patrick Mahomes",
-      "source": "depth-chart"
+      "source": "incumbency-2025"
     },
     "Cade Klubnik": {
       "role": "backup",
@@ -25837,7 +25837,7 @@
     "source": "depth-chart",
     "reason": "ok",
     "teams": 32,
-    "snapshot": "2026-12-03T07:01:06Z",
+    "snapshot": "2026-12-04T07:01:00Z",
     "in_season": true
   },
   "qb_start_splits": {
@@ -27028,9 +27028,9 @@
       "status": "IR",
       "body_part": "Knee - Meniscus"
     },
-    "Joe Burrow": {
+    "Matthew Stafford": {
       "status": "Questionable",
-      "body_part": "Ankle"
+      "body_part": "Shoulder"
     },
     "Tyler Shough": {
       "status": "Out",
@@ -27039,6 +27039,10 @@
     "Malik Willis": {
       "status": "IR",
       "body_part": "Groin"
+    },
+    "James Cook": {
+      "status": "Questionable",
+      "body_part": "Illness"
     },
     "Saquon Barkley": {
       "status": "Questionable",
@@ -27075,10 +27079,6 @@
     "Tyjae Spears": {
       "status": "IR",
       "body_part": "Knee"
-    },
-    "Ollie Gordon": {
-      "status": "Questionable",
-      "body_part": "Ankle"
     },
     "Isaac Guerendo": {
       "status": "PUP",
@@ -27124,9 +27124,17 @@
       "status": "Questionable",
       "body_part": "Back"
     },
+    "Michael Pittman Jr.": {
+      "status": "Questionable",
+      "body_part": "Foot"
+    },
     "Alec Pierce": {
       "status": "IR",
       "body_part": "Heel"
+    },
+    "DK Metcalf": {
+      "status": "Questionable",
+      "body_part": "Groin"
     },
     "Parker Washington": {
       "status": "Questionable",
@@ -27232,6 +27240,10 @@
       "status": "Questionable",
       "body_part": "Concussion"
     },
+    "Pat Freiermuth": {
+      "status": "Questionable",
+      "body_part": "Illness"
+    },
     "Cole Kmet": {
       "status": "IR",
       "body_part": "Knee"
@@ -27244,11 +27256,19 @@
       "status": "Questionable",
       "body_part": "Calf"
     },
+    "Jonnu Smith": {
+      "status": "Questionable",
+      "body_part": "Lower Back"
+    },
     "Christian Kirk": {
       "status": "IR",
       "body_part": "Knee - Meniscus"
     },
     "Jerry Jeudy": {
+      "status": "Questionable",
+      "body_part": "Hip"
+    },
+    "Cooper Kupp": {
       "status": "Questionable",
       "body_part": "Hip"
     },
@@ -27312,6 +27332,10 @@
       "status": "Questionable",
       "body_part": "Shoulder"
     },
+    "Ty Simpson": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
+    },
     "KC Concepcion": {
       "status": "Questionable",
       "body_part": "Hamstring"
@@ -27319,6 +27343,10 @@
     "Omar Cooper": {
       "status": "Out",
       "body_part": "Ankle"
+    },
+    "Jadarian Price": {
+      "status": "Questionable",
+      "body_part": "Knee"
     },
     "Denzel Boston": {
       "status": "Questionable",
@@ -27331,6 +27359,10 @@
     "Antonio Williams": {
       "status": "Out",
       "body_part": "Knee - Meniscus"
+    },
+    "Zachariah Branch": {
+      "status": "Questionable",
+      "body_part": "Hamstring"
     },
     "Chris Brazzell II": {
       "status": "IR",
@@ -27347,6 +27379,10 @@
     "Demond Claiborne": {
       "status": "IR",
       "body_part": "Knee"
+    },
+    "Garrett Nussmeier": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
     },
     "Elijah Sarratt": {
       "status": "Out",
@@ -27460,6 +27496,10 @@
       "status": "Questionable",
       "body_part": "Hip"
     },
+    "KaVontae Turpin": {
+      "status": "Questionable",
+      "body_part": "Toe"
+    },
     "Kendrick Bourne": {
       "status": "IR",
       "body_part": "Lower Leg"
@@ -27505,9 +27545,6 @@
       "status": "Inactive"
     },
     "Jaxson Dart": {
-      "status": "Inactive"
-    },
-    "Tyler Shough": {
       "status": "Inactive"
     },
     "Malik Willis": {
