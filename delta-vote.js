@@ -120,6 +120,28 @@ function pickPair() {
   return { pair: Math.random() < 0.5 ? [a, b] : [b, a], type: curType };
 }
 
+// The Time Machine Draft's results screen (PREREG-crowd-values A4, 12 Dec 2026). n = votes already cast there this
+// visit. Votes 1-2: two of this season's rookies; vote 3: a rookie against a veteran next to him in the current order;
+// vote 4 on: pickPair, unchanged. Returns the same shape as pickPair; the first three are saved as type 'game'.
+const ROOKIES = new Set(['Jeremiyah Love', 'Fernando Mendoza', 'Carnell Tate', 'Jordyn Tyson', 'Jonah Coleman', 'Jadarian Price',
+  'KC Concepcion', 'Makai Lemon', 'Denzel Boston', 'Ty Simpson', 'Kenyon Sadiq', "De'Zhaun Stribling", 'Germie Bernard',
+  'Emmett Johnson', 'Carson Beck', 'Antonio Williams', 'Mike Washington Jr.', 'Caleb Douglas', 'Kaelon Black', 'Eli Stowers', 'Omar Cooper']);
+function near(a, list) {   // within 12 places of a in the current order (fewer-votes weight), else the nearest one
+  const c = list.filter((x) => x !== a && Math.abs(POS[x.n] - POS[a.n]) <= 12);
+  if (c.length) return draw(c);
+  return list.filter((x) => x !== a).sort((x, y) => Math.abs(POS[x.n] - POS[a.n]) - Math.abs(POS[y.n] - POS[a.n]))[0];
+}
+function gamePair(n) {
+  if (n >= 3) return pickPair();
+  const fresh = ITEMS.filter((x) => !last.has(x.n));
+  const rk = fresh.filter((x) => ROOKIES.has(x.n));
+  const vets = fresh.filter((x) => !ROOKIES.has(x.n) && x.pos !== 'PICK');
+  if (rk.length < 2 || !vets.length) return pickPair();
+  const a = draw(rk), b = near(a, n < 2 ? rk : vets);
+  last = new Set([a.n, b.n]);
+  return { pair: Math.random() < 0.5 ? [a, b] : [b, a], type: 'game' };
+}
+
 // pick: the chosen item's name, or null for a skip. ms: time the pair was on screen.
 async function save(pair, type, pick, ms) {
   const row = { board: BOARD, session, tag, a: pair[0].n, b: pair[1].n, pick, pair_type: type, ms: Math.min(3600000, Math.round(ms)) };
@@ -264,7 +286,7 @@ function milestone(n, go, signIn) {
 }
 
 window.DV = {
-  ITEMS, BOARD, GOAL, UNLOCK, store, loadCounts, loadOrder, pickPair, save, noteVote, share, myVotes, total, crowdOrder, pos: () => POS,
+  ITEMS, BOARD, GOAL, UNLOCK, store, loadCounts, loadOrder, pickPair, gamePair, isRookie: (n) => ROOKIES.has(n), save, noteVote, share, myVotes, total, crowdOrder, pos: () => POS,
   myPicks, myBoard, milestone, mySessions, SHARE_AT, setMyPri(v) { MY_PRI = v; }, crowdReady: () => CROWD_S !== null, crowdVotes: () => CROWD_N,
   setOwner() { tag = 'owner'; store.set('dv_tag', 'owner'); },
 };
