@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-12T23:14:12.503068+00:00",
+  "fetched": "2026-12-13T22:57:53.131414+00:00",
   "seasons": [
     2022,
     2023,
@@ -25578,7 +25578,7 @@
     "Daniel Jones": {
       "role": "backup",
       "behind": "Andy Dalton",
-      "source": "depth-chart-absent"
+      "source": "depth-chart"
     },
     "Aaron Rodgers": {
       "role": "backup",
@@ -25603,7 +25603,7 @@
     "Ty Simpson": {
       "role": "backup",
       "behind": "Matthew Stafford",
-      "source": "depth-chart"
+      "source": "incumbency-2025"
     },
     "Drew Allar": {
       "role": "backup",
@@ -25613,16 +25613,11 @@
     "Garrett Nussmeier": {
       "role": "backup",
       "behind": "Patrick Mahomes",
-      "source": "depth-chart"
+      "source": "incumbency-2025"
     },
     "Cade Klubnik": {
       "role": "backup",
       "behind": "Geno Smith",
-      "source": "depth-chart"
-    },
-    "Taylen Green": {
-      "role": "backup",
-      "behind": "Shedeur Sanders",
       "source": "depth-chart"
     },
     "Jalen Milroe": {
@@ -25827,7 +25822,7 @@
     "source": "depth-chart",
     "reason": "ok",
     "teams": 32,
-    "snapshot": "2026-12-12T17:01:02Z",
+    "snapshot": "2026-12-13T17:01:11Z",
     "in_season": true
   },
   "qb_start_splits": {
@@ -27021,7 +27016,7 @@
       "body_part": "Groin"
     },
     "Jahmyr Gibbs": {
-      "status": "Questionable",
+      "status": "Out",
       "body_part": "Ankle"
     },
     "Javonte Williams": {
@@ -27061,7 +27056,7 @@
       "body_part": "Knee"
     },
     "Ollie Gordon": {
-      "status": "Doubtful",
+      "status": "Out",
       "body_part": "Ankle"
     },
     "Isaac Guerendo": {
@@ -27075,14 +27070,6 @@
     "James Conner": {
       "status": "IR",
       "body_part": "Foot"
-    },
-    "Isiah Pacheco": {
-      "status": "Questionable",
-      "body_part": "Back"
-    },
-    "Tank Bigsby": {
-      "status": "Questionable",
-      "body_part": "Abdomen"
     },
     "Kimani Vidal": {
       "status": "Out",
@@ -27117,7 +27104,7 @@
       "body_part": "Knee"
     },
     "Tre Harris": {
-      "status": "Questionable",
+      "status": "Out",
       "body_part": "Back"
     },
     "Jayden Higgins": {
@@ -27128,20 +27115,12 @@
       "status": "IR",
       "body_part": "Knee - PCL"
     },
-    "Mike Evans": {
-      "status": "Questionable",
-      "body_part": "Achilles"
-    },
-    "Deebo Samuel": {
-      "status": "Questionable",
-      "body_part": "Shoulder"
-    },
     "Jayden Reed": {
       "status": "IR",
       "body_part": "Neck"
     },
     "Rashod Bateman": {
-      "status": "Doubtful",
+      "status": "Out",
       "body_part": "Illness"
     },
     "Xavier Legette": {
@@ -27156,14 +27135,6 @@
       "status": "IR",
       "body_part": "Ankle"
     },
-    "Brock Bowers": {
-      "status": "Questionable",
-      "body_part": "Ankle"
-    },
-    "Kyle Pitts": {
-      "status": "Questionable",
-      "body_part": "Foot"
-    },
     "Dallas Goedert": {
       "status": "Out",
       "body_part": "Shoulder"
@@ -27171,6 +27142,10 @@
     "Colston Loveland": {
       "status": "Out",
       "body_part": "Knee"
+    },
+    "Theo Johnson": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
     },
     "Cole Kmet": {
       "status": "IR",
@@ -27185,16 +27160,12 @@
       "body_part": "Knee - Meniscus"
     },
     "Chris Godwin": {
-      "status": "Questionable",
+      "status": "Out",
       "body_part": "Shoulder"
     },
     "Kyle Williams": {
       "status": "Out",
       "body_part": "Coach's Decision"
-    },
-    "Tank Dell": {
-      "status": "Questionable",
-      "body_part": "Shoulder"
     },
     "Jaylin Noel": {
       "status": "IR",
@@ -27211,10 +27182,6 @@
     "Michael Wilson": {
       "status": "IR",
       "body_part": "Neck"
-    },
-    "Tyrone Tracy": {
-      "status": "Questionable",
-      "body_part": "Hamstring"
     },
     "Brian Robinson": {
       "status": "IR",
@@ -27236,9 +27203,21 @@
       "status": "IR",
       "body_part": "Ankle"
     },
+    "Ty Simpson": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
+    },
     "Jadarian Price": {
       "status": "IR",
       "body_part": "Knee - ACL"
+    },
+    "Denzel Boston": {
+      "status": "Out",
+      "body_part": "Concussion"
+    },
+    "Marlin Klein": {
+      "status": "Questionable",
+      "body_part": "Concussion"
     },
     "Carson Beck": {
       "status": "Out",
@@ -27252,6 +27231,14 @@
       "status": "IR",
       "body_part": "Knee"
     },
+    "Will Kacmarek": {
+      "status": "Questionable",
+      "body_part": "Ankle"
+    },
+    "Caleb Douglas": {
+      "status": "Questionable",
+      "body_part": "Quadriceps"
+    },
     "Barion Brown": {
       "status": "Out",
       "body_part": "Knee"
@@ -27260,9 +27247,25 @@
       "status": "IR",
       "body_part": "Knee - ACL"
     },
+    "Adam Randall": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
+    },
     "Demond Claiborne": {
       "status": "IR",
       "body_part": "Knee"
+    },
+    "Garrett Nussmeier": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
+    },
+    "Taylen Green": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
+    },
+    "Bryce Lance": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
     },
     "Brenen Thompson": {
       "status": "IR",
@@ -27287,6 +27290,10 @@
     "Seth McGowan": {
       "status": "Out",
       "body_part": "Hamstring"
+    },
+    "Robert Henry": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
     },
     "Brashard Smith": {
       "status": "IR",
@@ -27324,6 +27331,10 @@
       "status": "Sus",
       "body_part": "Suspension"
     },
+    "Isaiah Bond": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
+    },
     "Jalen Royals": {
       "status": "IR",
       "body_part": "Ankle"
@@ -27339,6 +27350,10 @@
     "Tyquan Thornton": {
       "status": "IR",
       "body_part": "Ankle"
+    },
+    "Malik Benson": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
     },
     "Calvin Austin": {
       "status": "IR",
@@ -27364,8 +27379,12 @@
       "status": "IR",
       "body_part": "Back"
     },
+    "Jacob Cowing": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
+    },
     "D'Andre Swift": {
-      "status": "Questionable",
+      "status": "Out",
       "body_part": "Knee"
     },
     "De'Von Achane": {
@@ -27379,6 +27398,10 @@
     "De'Zhaun Stribling": {
       "status": "IR",
       "body_part": "Ankle"
+    },
+    "Dont'e Thornton": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
     },
     "Ja'Lynn Polk": {
       "status": "NA",
