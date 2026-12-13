@@ -160,3 +160,32 @@ DELTA shows already price them, and the crowd market will need a number for them
   exactly as before. An item with under 30 votes stays off the board, as for any other item.
 - **Not added:** 2029 picks. The market data DELTA uses has none to compare against, and they come in naturally at the
   spring refresh, when the 2027 picks become players.
+
+**A4 (12 Dec 2026, written before any vote from the game; Steve: "I think I'm good with these changes and we should
+take live"): votes on the Time Machine Draft's results screen.** The first full read (10 Dec, 5,010 votes,
+`claude/CROWD-BOARD-READ-2026-12-10.md`) passed the steadiness marker, but most voters are a handful of regulars. The
+game is DELTA's most-shared page, so its results screen now asks for votes.
+
+- **Where:** `draft/index.html`, after the reveal, using `delta-vote.js` (same board, same device id, same saving,
+  same Your Rankings). Test addresses (`#autoplay` and the like) never save a vote.
+- **Which pairs, per visit to the results screen:**
+  1. Votes 1 and 2: **two of this season's rookies.** The rookie list is fixed in `delta-vote.js` (`ROOKIES`): the 21
+     items on this board that are 2026 rookies. The first is drawn with A1's fewer-votes weight; the second is a rookie
+     within 12 places of it in A2's current order (fewer-votes weight), or the nearest rookie if none is that close.
+  2. Vote 3: **a rookie against a veteran next to him.** The rookie is drawn as above; the other side is a non-rookie
+     player (not a pick) within 12 places in the current order, fewer-votes weight, or the nearest one.
+  3. Vote 4 on: **the vote page's own pairing** (`pickPair`, unchanged: gimme, random, close).
+  - No item is shown in two pairs in a row, as on the vote page.
+- **Saved as:** `pair_type = 'game'` for votes 1 to 3; votes 4 on keep `pickPair`'s type. Adding `'game'` needs one
+  change to the table's check (`supabase/vote-picks.sql`, 12 Dec section). Until it runs, a `'game'` vote is refused
+  and the screen moves straight to the vote page's own pairing.
+- **Unchanged:** weights (§2), the gimme check (reads `'gimme'` only), the fit, the 30-vote threshold, prices,
+  steadiness, A1, A2, A3, the board id.
+- **Why the fit is unaffected:** which pairs are shown depends on vote counts and the current order, never on how the
+  pair being shown will come out; the fit uses only the picks made, as for A1 and A2. What A4 does change is who votes
+  on which pairs: rookies get more votes, and from game players. Rookie items can be compared with and without
+  `'game'` votes later, as a check; that comparison decides nothing by itself.
+- **The results screen also shows** the share of voters who agree (as the vote page does), a "Hot Take" tag when under
+  30% agree with 10 or more votes on the pair, and a counter to the 25 votes Your Rankings needs (Steve, 12 Dec: a
+  counter is fine here, worded "more votes until your rankings are ready", never "unlock"). None of these touch the
+  fit.

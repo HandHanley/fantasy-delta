@@ -113,3 +113,9 @@ create policy "add own voting devices" on public.vote_devices
 --    voters vote differently. The crowd board ignores it; weighting by it would need a written amendment first.
 --    Old votes read false.
 alter table public.vote_picks add column if not exists signed_in boolean not null default false;
+
+-- Added 12 Dec 2026 (PREREG-crowd-values A4): the Time Machine Draft's first three result-screen pairs are saved with
+-- pair_type 'game'. Run this once; until it runs, the game skips straight to the vote page's own pairing.
+alter table public.vote_picks drop constraint if exists vote_picks_pair_type_check;
+alter table public.vote_picks add constraint vote_picks_pair_type_check
+  check (pair_type in ('close', 'random', 'gimme', 'game'));
