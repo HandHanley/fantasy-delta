@@ -189,3 +189,20 @@ game is DELTA's most-shared page, so its results screen now asks for votes.
   30% agree with 10 or more votes on the pair, and a counter to the 25 votes Your Rankings needs (Steve, 12 Dec: a
   counter is fine here, worded "more votes until your rankings are ready", never "unlock"). None of these touch the
   fit.
+
+**A5 (19 Dec 2026, written before this cap was run on any vote; Steve: "I think we should have a cap limit on ALL
+people so their votes don't sway too heavily", then "yes let's do it" to 20% for every voter, owner included).** The
+19 Dec export (5,682 votes, 90 devices) showed one device, not the owner's, holding 25% of all votes: a careful voter
+(79 of 79 gimmes right), but over 20% of the votes on 138 of 162 items and up to 67% on one. Before this amendment only
+the owner was capped. What was seen before writing it: that device's share of each item's votes, and the 10 Dec
+sensitivity check (the board without that device); the capped board was not computed.
+
+- **The rule (§2, item 3, now for every device):** for each item, the weight of any one device's votes involving it is
+  scaled down, if needed, to at most **20%** of all the weight on that item. A vote between two items takes the smaller
+  of its device's two scale factors. Each device is measured against everyone else's weight after the gimme check and
+  before any cap (one pass, as the owner cap was).
+- **The owner** is now covered by the same rule, at the same 20%; the separate owner cap is folded into it.
+- **Unchanged:** the gimme check, the fit, the 30-vote threshold (it still counts real votes, not weight), prices,
+  steadiness, A1–A4, the board id. Pairing on the page is unaffected (it never used weights).
+- **Why now:** no crowd board has been frozen, so this applies to the first freeze. Reported with every run from here:
+  how many devices the cap touched and the largest single-device share left on any item.
