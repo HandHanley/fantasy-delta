@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out
 ITEMS = os.path.join(HERE, 'data', 'crowd-board-2026-11-10.json')       # the page's 159 items with their slot r
 PRICES = os.path.join(HERE, 'data', 'crowd-price-list-2026-11-10.json')  # value of the k-th spot in line
 A3_ITEMS = os.path.join(HERE, 'data', 'crowd-board-a3-2028-picks.json')  # A3 (30 Nov 2026): 2028 1st/2nd/3rd
-MIN_VOTES, OWNER_CAP, GIMME_MISS, GIMME_MIN, HALF = 30, 0.20, 1 / 3, 3, 0.5
+MIN_VOTES, DEVICE_CAP, GIMME_MISS, GIMME_MIN, HALF = 30, 0.20, 1 / 3, 3, 0.5   # A5 (19 Dec 2026): cap on every device
 PRIOR = 1.0            # each item plays one pseudo-win and one pseudo-loss against an average item
 SPLITS, STEADY = 200, 0.85
 
@@ -34,22 +34,25 @@ def fit(items, a, b, win_a, w, iters=500):
 
 
 def weights(df, slot):
-    """§2: gimme check (half weight), then the owner cap (owner votes on a player <= 20% of that player's weight)."""
+    """§2: gimme check (half weight), then the device cap (A5, 19 Dec 2026: any one device's votes on an item <= 20%
+    of that item's weight; was the owner only). Each device is measured against everyone else's post-gimme weight."""
     w = np.ones(len(df))
     g = df[df.pair_type == 'gimme']
     miss = g.apply(lambda r: slot[r.pick] > slot[r.b if r.pick == r.a else r.a], axis=1) if len(g) else pd.Series(dtype=bool)
     rate = miss.groupby(g.session).agg(['mean', 'size']) if len(g) else pd.DataFrame(columns=['mean', 'size'])
     bad = set(rate[(rate['size'] >= GIMME_MIN) & (rate['mean'] > GIMME_MISS)].index)
     w[df.session.isin(bad).values] *= HALF
-    own = (df.tag == 'owner').values
-    if own.any():
-        fac = {}
-        for p in set(df.a) | set(df.b):
-            m = ((df.a == p) | (df.b == p)).values
-            wo, wn = w[m & own].sum(), w[m & ~own].sum()
-            fac[p] = 1.0 if wo <= OWNER_CAP / (1 - OWNER_CAP) * wn else (OWNER_CAP / (1 - OWNER_CAP) * wn) / wo
-        f = np.array([min(fac[x], fac[y]) for x, y in zip(df.a, df.b)])
-        w = np.where(own, w * f, w)
+    k = DEVICE_CAP / (1 - DEVICE_CAP)
+    long = pd.DataFrame({'p': np.concatenate([df.a.values, df.b.values]), 'd': np.concatenate([df.session.values] * 2),
+                         'w': np.concatenate([w, w])})
+    tot = long.groupby('p').w.sum(); dev = long.groupby(['p', 'd']).w.sum()
+    rest = tot.reindex(dev.index.get_level_values(0)).values - dev.values
+    fac = pd.Series(np.where(dev.values <= k * rest, 1.0, k * rest / np.maximum(dev.values, 1e-12)), index=dev.index)
+    fa = fac.reindex(pd.MultiIndex.from_arrays([df.a.values, df.session.values])).values
+    fb = fac.reindex(pd.MultiIndex.from_arrays([df.b.values, df.session.values])).values
+    capped = (np.minimum(fa, fb) < 1)
+    w = w * np.minimum(fa, fb)
+    weights.capped_devices = int(df.session[capped].nunique())
     return w, bad
 
 
@@ -118,11 +121,18 @@ def main():
         json.dump(res, open(os.path.join(OUT, 'crowd_values_simulation.json'), 'w'), indent=1); return
     df = pd.read_csv(a.run)
     bd, st, ok, w, bad = board(df, items, prices)
+    capped = weights.capped_devices   # A5: read before the steadiness splits call weights() again
+    names = {x['n'] for x in items}; slot = {x['n']: x['r'] for x in items}
+    dv = df[df.pick.notna() & df.a.isin(names) & df.b.isin(names)]
+    wv, _ = weights(dv, slot)
+    L = pd.DataFrame({'p': np.r_[dv.a.values, dv.b.values], 'd': np.r_[dv.session.values, dv.session.values], 'w': np.r_[wv, wv]})
+    dsum = L.groupby(['p', 'd']).w.sum(); top_share = float((dsum / L.groupby('p').w.sum().reindex(dsum.index.get_level_values(0)).values).max())
     std, nsplit = steadiness(df[df.pick.notna()], items, prices, rng)
     rep = {'rows': int(len(df)), 'votes': int(df.pick.notna().sum()), 'skips': int(df.pick.isna().sum()),
            'devices': int(df.session.nunique()), 'by_tag': df.tag.value_counts().to_dict(),
            'devices_half_weight_gimmes': len(bad), 'items_with_value': int(ok.sum()), 'steadiness': std, 'splits': nsplit,
-           'steady': bool(std is not None and std >= STEADY)}
+           'steady': bool(std is not None and std >= STEADY), 'devices_capped': capped,
+           'largest_device_share_of_an_item': round(top_share, 3)}
     bd.to_csv(os.path.join(OUT, 'crowd_board.csv'), index=False)
     json.dump(rep, open(os.path.join(OUT, 'crowd_board_report.json'), 'w'), indent=1)
     print(json.dumps(rep, indent=1))
