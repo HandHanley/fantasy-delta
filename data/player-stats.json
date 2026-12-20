@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-19T13:24:38.963154+00:00",
+  "fetched": "2026-12-20T13:34:25.155051+00:00",
   "seasons": [
     2022,
     2023,
@@ -25578,7 +25578,7 @@
     "Daniel Jones": {
       "role": "backup",
       "behind": "Andy Dalton",
-      "source": "depth-chart-absent"
+      "source": "depth-chart"
     },
     "Aaron Rodgers": {
       "role": "backup",
@@ -25642,8 +25642,8 @@
     },
     "Cole Payton": {
       "role": "backup",
-      "behind": "Joe Milton III",
-      "source": "depth-chart"
+      "behind": "Jalen Hurts",
+      "source": "incumbency-2025"
     },
     "Marcus Mariota": {
       "role": "backup",
@@ -25832,7 +25832,7 @@
     "source": "depth-chart",
     "reason": "ok",
     "teams": 32,
-    "snapshot": "2026-12-19T07:01:06Z",
+    "snapshot": "2026-12-20T07:01:19Z",
     "in_season": true
   },
   "qb_start_splits": {
@@ -27028,8 +27028,12 @@
       "body_part": "Shoulder"
     },
     "Malik Willis": {
-      "status": "IR",
+      "status": "Questionable",
       "body_part": "Groin"
+    },
+    "Saquon Barkley": {
+      "status": "Out",
+      "body_part": "Shoulder"
     },
     "TreVeyon Henderson": {
       "status": "IR",
@@ -27040,12 +27044,8 @@
       "body_part": "Shoulder"
     },
     "Zach Charbonnet": {
-      "status": "Questionable",
-      "body_part": "Knee"
-    },
-    "Rhamondre Stevenson": {
-      "status": "Questionable",
-      "body_part": "Knee"
+      "status": "Out",
+      "body_part": "Concussion"
     },
     "Quinshon Judkins": {
       "status": "Out",
@@ -27098,6 +27098,10 @@
     "A.J. Brown": {
       "status": "IR",
       "body_part": "Hamstring"
+    },
+    "DeVonta Smith": {
+      "status": "Questionable",
+      "body_part": "Back"
     },
     "Alec Pierce": {
       "status": "IR",
@@ -27195,10 +27199,6 @@
       "status": "IR",
       "body_part": "Neck"
     },
-    "Brian Robinson": {
-      "status": "IR",
-      "body_part": "Hamstring"
-    },
     "George Holani": {
       "status": "IR",
       "body_part": "Knee - MCL"
@@ -27251,6 +27251,10 @@
       "status": "IR",
       "body_part": "Knee"
     },
+    "Skyler Bell": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
+    },
     "Brenen Thompson": {
       "status": "IR",
       "body_part": "Hamstring"
@@ -27258,6 +27262,14 @@
     "Deshaun Watson": {
       "status": "IR",
       "body_part": "Knee - ACL"
+    },
+    "Cole Payton": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
+    },
+    "Joe Milton": {
+      "status": "Questionable",
+      "body_part": "Ankle"
     },
     "Gardner Minshew": {
       "status": "IR",
@@ -27278,6 +27290,10 @@
     "Malik Davis": {
       "status": "IR",
       "body_part": "Hip"
+    },
+    "Will Shipley": {
+      "status": "Questionable",
+      "body_part": "Oblique"
     },
     "Samaje Perine": {
       "status": "Questionable",
@@ -27385,9 +27401,6 @@
     "Michael Penix Jr.": {
       "status": "Inactive"
     },
-    "Malik Willis": {
-      "status": "Inactive"
-    },
     "TreVeyon Henderson": {
       "status": "Inactive"
     },
@@ -27455,9 +27468,6 @@
       "status": "Inactive"
     },
     "Michael Wilson": {
-      "status": "Inactive"
-    },
-    "Brian Robinson": {
       "status": "Inactive"
     },
     "George Holani": {
