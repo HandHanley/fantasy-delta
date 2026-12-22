@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-21T16:58:48.610117+00:00",
+  "fetched": "2026-12-22T15:08:03.117079+00:00",
   "seasons": [
     2022,
     2023,
@@ -25578,7 +25578,12 @@
     "Daniel Jones": {
       "role": "backup",
       "behind": "Andy Dalton",
-      "source": "depth-chart"
+      "source": "depth-chart-absent"
+    },
+    "Mason Rudolph": {
+      "role": "backup",
+      "behind": "Aaron Rodgers",
+      "source": "incumbency-2025"
     },
     "Aaron Rodgers": {
       "role": "backup",
@@ -25605,11 +25610,6 @@
       "behind": "Matthew Stafford",
       "source": "incumbency-2025"
     },
-    "Carson Beck": {
-      "role": "backup",
-      "behind": "Kedon Slovis",
-      "source": "depth-chart"
-    },
     "Drew Allar": {
       "role": "backup",
       "behind": "Aaron Rodgers",
@@ -25618,7 +25618,7 @@
     "Garrett Nussmeier": {
       "role": "backup",
       "behind": "Patrick Mahomes",
-      "source": "depth-chart"
+      "source": "incumbency-2025"
     },
     "Cade Klubnik": {
       "role": "backup",
@@ -25827,7 +25827,7 @@
     "source": "depth-chart",
     "reason": "ok",
     "teams": 32,
-    "snapshot": "2026-12-21T07:01:27Z",
+    "snapshot": "2026-12-22T07:01:17Z",
     "in_season": true
   },
   "qb_start_splits": {
@@ -27027,7 +27027,7 @@
       "body_part": "Shoulder"
     },
     "Mason Rudolph": {
-      "status": "Questionable",
+      "status": "Out",
       "body_part": "Hamstring"
     },
     "Bijan Robinson": {
@@ -27214,9 +27214,9 @@
       "status": "Out",
       "body_part": "Concussion"
     },
-    "DeMario Douglas": {
+    "Tank Dell": {
       "status": "Questionable",
-      "body_part": "Ankle"
+      "body_part": "Abdomen"
     },
     "Jaylin Noel": {
       "status": "IR",
@@ -27262,6 +27262,10 @@
       "status": "IR",
       "body_part": "Knee - ACL"
     },
+    "Eli Stowers": {
+      "status": "Questionable",
+      "body_part": "Ankle"
+    },
     "Marlin Klein": {
       "status": "Out",
       "body_part": "Concussion"
@@ -27293,6 +27297,10 @@
     "Demond Claiborne": {
       "status": "IR",
       "body_part": "Knee"
+    },
+    "Garrett Nussmeier": {
+      "status": "Out",
+      "body_part": "Coach's Decision"
     },
     "Taylen Green": {
       "status": "Out",
@@ -27422,6 +27430,14 @@
       "status": "IR",
       "body_part": "Neck"
     },
+    "Treylon Burks": {
+      "status": "Doubtful",
+      "body_part": "Undisclosed"
+    },
+    "Xavier Hutchinson": {
+      "status": "Questionable",
+      "body_part": "Hip"
+    },
     "Kendrick Bourne": {
       "status": "IR",
       "body_part": "Lower Leg"
@@ -27435,8 +27451,8 @@
       "body_part": "Back"
     },
     "Kameron Johnson": {
-      "status": "Questionable",
-      "body_part": "Leg"
+      "status": "Out",
+      "body_part": "Ankle"
     },
     "Olamide Zaccheaus": {
       "status": "Out",
