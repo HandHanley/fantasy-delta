@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-23T14:59:51.313475+00:00",
+  "fetched": "2026-12-24T14:57:00.663356+00:00",
   "seasons": [
     2022,
     2023,
@@ -25582,7 +25582,7 @@
     },
     "Aaron Rodgers": {
       "role": "backup",
-      "behind": "Mason Rudolph",
+      "behind": "Will Howard",
       "source": "depth-chart-absent"
     },
     "Mac Jones": {
@@ -25607,7 +25607,7 @@
     },
     "Drew Allar": {
       "role": "backup",
-      "behind": "Mason Rudolph",
+      "behind": "Will Howard",
       "source": "depth-chart"
     },
     "Garrett Nussmeier": {
@@ -25630,14 +25630,9 @@
       "behind": "Sam Darnold",
       "source": "depth-chart"
     },
-    "Will Howard": {
-      "role": "backup",
-      "behind": "Mason Rudolph",
-      "source": "depth-chart"
-    },
     "Cole Payton": {
       "role": "backup",
-      "behind": "Joe Milton III",
+      "behind": "Tanner McKee",
       "source": "depth-chart"
     },
     "Marcus Mariota": {
@@ -25659,6 +25654,11 @@
       "role": "backup",
       "behind": "J.J. McCarthy",
       "source": "depth-chart"
+    },
+    "Joe Milton": {
+      "role": "backup",
+      "behind": "Jalen Hurts",
+      "source": "incumbency-2025"
     },
     "Dillon Gabriel": {
       "role": "backup",
@@ -25698,11 +25698,6 @@
     "Davis Mills": {
       "role": "backup",
       "behind": "C.J. Stroud",
-      "source": "depth-chart"
-    },
-    "Tanner McKee": {
-      "role": "backup",
-      "behind": "Joe Milton III",
       "source": "depth-chart"
     }
   },
@@ -25827,7 +25822,7 @@
     "source": "depth-chart",
     "reason": "ok",
     "teams": 32,
-    "snapshot": "2026-12-23T07:01:09Z",
+    "snapshot": "2026-12-24T07:01:37Z",
     "in_season": true
   },
   "qb_start_splits": {
@@ -27036,7 +27031,7 @@
       "body_part": "Knee"
     },
     "Saquon Barkley": {
-      "status": "Questionable",
+      "status": "IR",
       "body_part": "Neck"
     },
     "Chase Brown": {
@@ -27059,6 +27054,10 @@
       "status": "Questionable",
       "body_part": "Concussion"
     },
+    "Rhamondre Stevenson": {
+      "status": "Questionable",
+      "body_part": "Knee"
+    },
     "Quinshon Judkins": {
       "status": "Questionable",
       "body_part": "Concussion"
@@ -27068,8 +27067,12 @@
       "body_part": "Foot"
     },
     "Bucky Irving": {
-      "status": "Questionable",
+      "status": "Doubtful",
       "body_part": "Personal"
+    },
+    "Bhayshul Tuten": {
+      "status": "Questionable",
+      "body_part": "Ankle"
     },
     "Aaron Jones": {
       "status": "Questionable",
@@ -27104,7 +27107,7 @@
       "body_part": "Ankle"
     },
     "Kimani Vidal": {
-      "status": "Doubtful",
+      "status": "Questionable",
       "body_part": "Knee - MCL"
     },
     "Puka Nacua": {
@@ -27191,37 +27194,41 @@
       "status": "IR",
       "body_part": "Ankle"
     },
-    "Colston Loveland": {
+    "Brock Bowers": {
       "status": "Questionable",
-      "body_part": "Knee - MCL"
+      "body_part": "Ankle"
+    },
+    "Kyle Pitts": {
+      "status": "Questionable",
+      "body_part": "Foot"
     },
     "Tucker Kraft": {
       "status": "IR",
       "body_part": "Knee - MCL"
     },
-    "T.J. Hockenson": {
+    "Pat Freiermuth": {
       "status": "Questionable",
-      "body_part": "Chest"
+      "body_part": "Knee"
     },
     "Cole Kmet": {
       "status": "IR",
       "body_part": "Knee"
     },
     "Jake Ferguson": {
-      "status": "Questionable",
+      "status": "IR",
       "body_part": "Knee - MCL"
     },
     "Christian Kirk": {
       "status": "IR",
       "body_part": "Knee - Meniscus"
     },
-    "Jack Bech": {
-      "status": "Questionable",
-      "body_part": "Concussion"
-    },
     "Tank Dell": {
       "status": "Questionable",
       "body_part": "Abdomen"
+    },
+    "DeMario Douglas": {
+      "status": "Questionable",
+      "body_part": "Achilles"
     },
     "Jaylin Noel": {
       "status": "IR",
@@ -27239,12 +27246,24 @@
       "status": "IR",
       "body_part": "Knee - MCL"
     },
+    "Chris Rodriguez": {
+      "status": "Questionable",
+      "body_part": "Neck"
+    },
+    "David Njoku": {
+      "status": "Questionable",
+      "body_part": "Foot"
+    },
     "Terrance Ferguson": {
       "status": "IR",
       "body_part": "Ankle"
     },
     "Jake Tonges": {
       "status": "IR",
+      "body_part": "Knee"
+    },
+    "Michael Mayer": {
+      "status": "Questionable",
       "body_part": "Knee"
     },
     "Jeremiyah Love": {
@@ -27255,16 +27274,20 @@
       "status": "Questionable",
       "body_part": "Ankle"
     },
+    "Jordyn Tyson": {
+      "status": "Questionable",
+      "body_part": "Knee"
+    },
+    "KC Concepcion": {
+      "status": "Questionable",
+      "body_part": "Knee"
+    },
     "Jadarian Price": {
       "status": "IR",
       "body_part": "Knee - ACL"
     },
-    "Eli Stowers": {
-      "status": "Questionable",
-      "body_part": "Ankle"
-    },
     "Marlin Klein": {
-      "status": "Questionable",
+      "status": "Out",
       "body_part": "Concussion"
     },
     "Antonio Williams": {
@@ -27299,8 +27322,12 @@
       "status": "IR",
       "body_part": "Knee - ACL"
     },
+    "Quinn Ewers": {
+      "status": "Questionable",
+      "body_part": "Hip"
+    },
     "Joe Milton": {
-      "status": "Doubtful",
+      "status": "IR",
       "body_part": "Ankle"
     },
     "Gardner Minshew": {
@@ -27328,7 +27355,7 @@
       "body_part": "Hip"
     },
     "Will Shipley": {
-      "status": "Questionable",
+      "status": "Out",
       "body_part": "Oblique"
     },
     "Samaje Perine": {
@@ -27404,8 +27431,12 @@
       "body_part": "Back"
     },
     "Kameron Johnson": {
-      "status": "Out",
+      "status": "IR",
       "body_part": "Ankle"
+    },
+    "Olamide Zaccheaus": {
+      "status": "Questionable",
+      "body_part": "Illness"
     },
     "De'Von Achane": {
       "status": "IR",
@@ -27437,6 +27468,9 @@
     "Michael Penix Jr.": {
       "status": "Inactive"
     },
+    "Saquon Barkley": {
+      "status": "Inactive"
+    },
     "TreVeyon Henderson": {
       "status": "Inactive"
     },
@@ -27447,6 +27481,9 @@
       "status": "Inactive"
     },
     "Tyjae Spears": {
+      "status": "Inactive"
+    },
+    "Isaac Guerendo": {
       "status": "Inactive"
     },
     "Trey Benson": {
@@ -27494,6 +27531,9 @@
     "Cole Kmet": {
       "status": "Inactive"
     },
+    "Jake Ferguson": {
+      "status": "Inactive"
+    },
     "Christian Kirk": {
       "status": "Inactive"
     },
@@ -27534,6 +27574,9 @@
       "status": "Inactive"
     },
     "Deshaun Watson": {
+      "status": "Inactive"
+    },
+    "Joe Milton": {
       "status": "Inactive"
     },
     "Gardner Minshew": {
@@ -27588,6 +27631,9 @@
       "status": "Inactive"
     },
     "Jordan Whittington": {
+      "status": "Inactive"
+    },
+    "Kameron Johnson": {
       "status": "Inactive"
     },
     "De'Von Achane": {
